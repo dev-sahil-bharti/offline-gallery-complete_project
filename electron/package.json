@@ -1,0 +1,53 @@
+{
+  "name": "studiogallery-electron",
+  "version": "1.0.0",
+  "description": "Desktop wrapper shell for StudioGallery client proofing dashboard.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "electron",
+    "proofing",
+    "gallery"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.studiogallery.app",
+    "productName": "StudioGallery",
+    "copyright": "Copyright © 2026 StudioGallery",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "client-dist/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "StudioGallery",
+      "uninstallDisplayName": "StudioGallery"
+    }
+  }
+}

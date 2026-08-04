@@ -1,0 +1,16 @@
+{
+  "name": "studiogallery-root",
+  "version": "1.0.0",
+  "description": "Root workspace management for StudioGallery client and electron apps.",
+  "private": true,
+  "scripts": {
+    "install:client": "npm install --prefix client",
+    "install:electron": "npm install --prefix electron",
+    "install:all": "npm run install:client && npm run install:electron",
+    "build:client": "npm run build --prefix client",
+    "build:electron": "node build-app.js",
+    "start:client": "npm run dev --prefix client",
+    "start:electron": "npm start --prefix electron",
+    "package": "node build-app.js"
+  }
+}
